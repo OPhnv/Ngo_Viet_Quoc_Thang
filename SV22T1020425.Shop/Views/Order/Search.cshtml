@@ -1,0 +1,76 @@
+﻿@model SV22T1020425.Models.Common.PagedResult<SV22T1020425.Models.Sales.OrderViewInfo>
+@{
+    Layout = null;
+}
+
+<table class="table table-bordered table-hover">
+    <thead class="bg-primary text-white">
+        <tr>
+            <th>Mã đơn</th>
+            <th>Thời gian đặt</th>
+            <th>Trạng thái</th>
+            <th>Địa chỉ nhận hàng</th>
+            <th class="text-right">Xem</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.DataItems != null && Model.DataItems.Any())
+        {
+            foreach (var item in Model.DataItems)
+            {
+                <tr>
+                    <td><strong>#@item.OrderID</strong></td>
+                    <td>@item.OrderTime.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>
+                        @{
+                            string statusName = ((int)item.Status) switch
+                            {
+                                1 => "Đơn hàng mới",
+                                2 => "Đã tiếp nhận",
+                                3 => "Đang giao hàng",
+                                4 => "Đã hoàn tất",
+                                -1 => "Đã hủy",
+                                -2 => "Bị từ chối",
+                                _ => "Không xác định"
+                            };
+                            
+                            string badgeClass = ((int)item.Status) switch
+                            {
+                                1 => "bg-info text-dark",
+                                2 => "bg-primary",
+                                3 => "bg-warning text-dark",
+                                4 => "bg-success",
+                                -1 or -2 => "bg-danger",
+                                _ => "bg-secondary"
+                            };
+                        }
+                        <span class="badge @badgeClass">@statusName</span>
+                    </td>
+                    <td>@item.DeliveryAddress, @item.DeliveryProvince</td>
+                    <td class="text-right">
+                        <a href="~/Order/Details/@item.OrderID" class="btn btn-xs btn-primary">
+                            <i class="fa fa-eye"></i> Chi tiết
+                        </a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="5" class="text-center text-muted">Không tìm thấy đơn hàng nào.</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div class="text-center mt-3">
+    <ul class="pagination pagination-sm justify-content-center">
+        @for (int p = 1; p <= Model.PageCount; p++)
+        {
+            <li class="page-item @(p == Model.Page ? "active" : "")">
+                <a class="page-link" href="javascript:void(0)" onclick="doSearch(@p)">@p</a>
+            </li>
+        }
+    </ul>
+</div>

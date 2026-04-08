@@ -1,0 +1,45 @@
+﻿@model SV22T1020425.Models.Partner.Customer
+@{
+    ViewData["Title"] = "Thông tin cá nhân";
+}
+
+<div class="container mt-4 mb-5">
+    <h3 class="mb-4"><i class="bi bi-person-lines-fill"></i> Thông tin cá nhân</h3>
+    
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Hồ sơ của bạn</h5>
+        </div>
+        <div class="card-body">
+            <div class="row mb-3 border-bottom pb-2">
+                <div class="col-sm-3 fw-bold text-muted">Tên khách hàng:</div>
+                <div class="col-sm-9 text-dark">@Model.CustomerName</div>
+            </div>
+            <div class="row mb-3 border-bottom pb-2">
+                <div class="col-sm-3 fw-bold text-muted">Tên giao dịch:</div>
+                <div class="col-sm-9 text-dark">@Model.ContactName</div>
+            </div>
+            <div class="row mb-3 border-bottom pb-2">
+                <div class="col-sm-3 fw-bold text-muted">Email:</div>
+                <div class="col-sm-9 text-dark">@Model.Email</div>
+            </div>
+            <div class="row mb-3 border-bottom pb-2">
+                <div class="col-sm-3 fw-bold text-muted">Điện thoại:</div>
+                <div class="col-sm-9 text-dark">@Model.Phone</div>
+            </div>
+            <div class="row mb-3 pb-2">
+                <div class="col-sm-3 fw-bold text-muted">Địa chỉ:</div>
+                <div class="col-sm-9 text-dark">@Model.Address, @Model.Province</div>
+            </div>
+
+            <div class="mt-4">
+                <a href="~/Account/EditProfile" class="btn btn-outline-primary me-2">
+                    <i class="bi bi-pencil-square"></i> Cập nhật thông tin
+                </a>
+                <a href="~/Account/ChangePassword" class="btn btn-outline-warning">
+                    <i class="bi bi-shield-lock"></i> Đổi mật khẩu
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,79 @@
+﻿@model SV22T1020425.Models.Sales.OrderSearchInput
+@{
+    ViewBag.Title = "Quản lý đơn hàng";
+}
+
+<div class="container mt-4">
+    <h3 class="mb-4"><i class="bi bi-box-seam"></i> Đơn hàng của tôi</h3>
+
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+            <form id="frmSearchOrder" action="~/Order/Search" method="post">
+                <input type="hidden" asp-for="Page" id="Page" />
+                <input type="hidden" asp-for="PageSize" />
+                
+                <div class="row g-2">
+                    <div class="col-md-4">
+                        <select asp-for="Status" class="form-select">
+                            <option value="0">-- Tất cả trạng thái --</option>
+                            @foreach (var status in ViewBag.OrderStatuses)
+                            {
+                                string statusText = ((int)status) switch
+                                {
+                                    1 => "Đơn hàng mới",
+                                    2 => "Đã tiếp nhận",
+                                    3 => "Đang giao hàng",
+                                    4 => "Đã hoàn tất",
+                                    -1 => "Đã hủy",
+                                    -2 => "Bị từ chối",
+                                    _ => status.ToString()
+                                };
+                                <option value="@((int)status)">@statusText</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <input type="text" asp-for="SearchValue" class="form-control" placeholder="Nhập tên sản phẩm, mã đơn..." />
+                    </div>
+                    <div class="col-md-2 d-grid">
+                        <button type="submit" class="btn btn-primary"><i class="bi bi-search"></i> Tìm kiếm</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="searchResult">
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function doSearch(page) {
+            var searchCondition = $("#frmSearchOrder").serializeArray();
+            searchCondition.push({ name: "Page", value: page });
+            var action = $("#frmSearchOrder").prop("action");
+            var method = $("#frmSearchOrder").prop("method");
+
+            $.ajax({
+                url: action,
+                type: method,
+                data: searchCondition,
+                success: function (data) {
+                    $("#searchResult").html(data);
+                }
+            });
+        }
+
+        $(document).ready(function () {
+            // Khi submit form (nhấn nút Tìm kiếm)
+            $("#frmSearchOrder").submit(function (e) {
+                e.preventDefault();
+                doSearch(1); // Luôn tìm từ trang 1
+            });
+
+            // Tự động tìm kiếm lần đầu khi mở trang
+            doSearch(1);
+        });
+    </script>
+}

@@ -1,0 +1,73 @@
+﻿@{
+    ViewBag.Title = "Đăng ký tài khoản";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0 text-center"><i class="bi bi-person-plus-fill"></i> Đăng ký thành viên</h4>
+            </div>
+            <div class="card-body p-4">
+                
+                @if (!string.IsNullOrEmpty(ViewBag.Error))
+                {
+                    <div class="alert alert-danger">
+                        @ViewBag.Error
+                    </div>
+                }
+
+                <form asp-action="Register" asp-controller="Account" method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Tên khách hàng</label>
+                        <input type="text" name="customerName" class="form-control" placeholder="Họ và tên hoặc tên công ty..." required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Tên liên hệ (Giao dịch)</label>
+                        <input type="text" name="contactName" class="form-control" placeholder="Người đại diện liên hệ..." required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Tỉnh/Thành</label>
+                        <select name="province" class="form-select" required>
+                            <option value="">-- Chọn Tỉnh/Thành --</option>
+                            @if (ViewBag.Provinces != null)
+                            {
+                                foreach (var item in ViewBag.Provinces)
+                                {
+                                    <option value="@item.Text">@item.Text</option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Email (Dùng để đăng nhập)</label>
+                        <input type="email" name="email" class="form-control" placeholder="Email hợp lệ..." required />
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Mật khẩu</label>
+                            <input type="password" name="password" class="form-control" placeholder="Mật khẩu..." required />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Xác nhận mật khẩu</label>
+                            <input type="password" name="confirmPassword" class="form-control" placeholder="Nhập lại mật khẩu..." required />
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2 mt-3">
+                        <button type="submit" class="btn btn-success">
+                            Hoàn tất đăng ký
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer text-center bg-light py-3">
+                Đã có tài khoản? <a asp-action="Login" asp-controller="Account" class="text-decoration-none fw-bold text-success">Đăng nhập</a>
+            </div>
+        </div>
+    </div>
+</div>

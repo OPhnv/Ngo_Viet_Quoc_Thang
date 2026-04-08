@@ -1,0 +1,44 @@
+﻿@model SV22T1020425.Models.Common.PagedResult<SV22T1020425.Models.Catalog.Product>
+@{
+    Layout = null;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <p class="mb-0">Tìm thấy <b>@Model.RowCount</b> sản phẩm</p>
+</div>
+
+<div class="row">
+    @foreach (var item in Model.DataItems)
+    {
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card h-100 shadow-sm border-0 product-item">
+                <a href="~/Product/Details/@item.ProductID">
+                    <img class="card-img-top"
+                         src="@(string.IsNullOrEmpty(item.Photo) ? "https://via.placeholder.com/300x200" : item.Photo)"
+                         style="height: 180px; object-fit: cover;">
+                </a>
+                <div class="card-body p-2">
+                    <h6 class="text-truncate" title="@item.ProductName">
+                        <a href="~/Product/Details/@item.ProductID" class="text-dark">@item.ProductName</a>
+                    </h6>
+                    <p class="text-danger font-weight-bold mb-1">@item.Price.ToString("N0") đ</p>
+                    <small class="text-muted">Đơn vị: @item.Unit</small>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@if (Model.PageCount > 1)
+{
+    <nav>
+        <ul class="pagination pagination-sm justify-content-center">
+            @for (int i = 1; i <= Model.PageCount; i++)
+            {
+                <li class="page-item @(i == Model.Page ? "active" : "")">
+                    <a class="page-link" href="javascript:doSearch(@i)">@i</a>
+                </li>
+            }
+        </ul>
+    </nav>
+}
